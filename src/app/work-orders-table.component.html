@@ -1,0 +1,34 @@
+<div class="table-container">
+  @if (!loading()) {
+    <table>
+      <thead>
+        <tr>
+          <th>Work Order #</th>
+          <th>Turbine ID</th>
+          <th>Description</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of workOrders(); track order.workOrderNumber) {
+          <tr>
+            <td>{{ order.workOrderNumber }}</td>
+            <td>{{ order.turbineId }}</td>
+            <td>{{ order.description }}</td>
+            <td>{{ order.status }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <div class="skeleton-table">
+      @for (i of [1,2,3,4,5]; track i) {
+        <div class="skeleton-row">
+          @for (j of [1,2,3,4]; track j) {
+            <div class="skeleton-cell"></div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>
